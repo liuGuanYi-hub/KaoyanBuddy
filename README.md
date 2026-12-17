@@ -125,6 +125,16 @@ KaoyanBuddy/
 
 ---
 
+## 🖼️ 界面预览
+
+> 采用 **Color Bento（彩色便当盒）** 高对比布局重构，支持免后端本地演示与约 500 字结构化 AI 伴学建议。
+
+| Bento 学习看板与专注计时 | AI 伴学助教长建议问答 |
+| :---: | :---: |
+| ![KaoyanBuddy 学习看板](docs/screenshots/bento-dashboard.png) | ![KaoyanBuddy AI 伴学](docs/screenshots/ai-study-companion.png) |
+
+---
+
 ## 🖼️ 动态系统架构图
 
 ![KaoyanBuddy 动态系统架构图](docs/architecture/dynamic-archify-architecture.gif)
