@@ -1,112 +1,165 @@
-import { BarChart3, Bot, CalendarCheck2, LogOut, Menu, NotebookTabs, PanelsTopLeft, X } from 'lucide-react';
-import { useState } from 'react';
-import { isMockMode } from '../api/client.js';
+import { Bot, CalendarCheck2, Flame, LogOut, NotebookTabs, PanelsTopLeft, Sparkles } from 'lucide-react';
+import { isDemoModeActive } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const navItems = [
-  { id: 'dashboard', label: '看板', icon: PanelsTopLeft },
-  { id: 'tasks', label: '任务', icon: CalendarCheck2 },
-  { id: 'subjects', label: '科目', icon: NotebookTabs },
-  { id: 'ai', label: '问答', icon: Bot },
+  { id: 'dashboard', label: '今日看板', mobileLabel: '看板', icon: PanelsTopLeft },
+  { id: 'tasks', label: '时间块任务', mobileLabel: '任务', icon: CalendarCheck2 },
+  { id: 'subjects', label: '学科目标', mobileLabel: '科目', icon: NotebookTabs },
+  { id: 'ai', label: 'AI 伴学', mobileLabel: '问答', icon: Bot },
 ];
 
 export default function Layout({ activeView, onViewChange, children }) {
   const { user, logout } = useAuth();
-  const [open, setOpen] = useState(false);
-
-  const nav = (
-    <nav className="space-y-2">
-      {navItems.map((item) => {
-        const Icon = item.icon;
-        const active = activeView === item.id;
-        return (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => {
-              onViewChange(item.id);
-              setOpen(false);
-            }}
-            className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition ${
-              active
-                ? 'bg-emerald-400/15 text-emerald-200 ring-1 ring-emerald-300/30'
-                : 'text-slate-300 hover:bg-white/10 hover:text-white'
-            }`}
-          >
-            <Icon size={18} aria-hidden="true" />
-            <span>{item.label}</span>
-          </button>
-        );
-      })}
-    </nav>
-  );
+  const demoMode = isDemoModeActive();
+  const initial = (user?.username || '考').slice(0, 1).toUpperCase();
 
   return (
-    <div className="min-h-screen text-slate-100">
-      <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-white/10 bg-slate-950/80 px-4 py-5 backdrop-blur lg:block">
-        <Brand />
-        <div className="mt-8">{nav}</div>
-        <UserPanel user={user} logout={logout} />
+    <div className="bn-canvas">
+      {/* Desktop Left Bento Rail */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] p-4 lg:flex lg:flex-col lg:gap-4">
+        <div className="bn-card flex flex-1 flex-col justify-between p-4">
+          <div className="space-y-5">
+            <div className="flex items-center justify-between gap-2 px-1">
+              <div className="flex items-center gap-3">
+                <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#121214] text-[#d8ee2e] shadow-sm">
+                  <Sparkles size={19} aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-base font-extrabold tracking-tight text-[#121214]">KaoyanBuddy</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#686866]">Color Bento</p>
+                </div>
+              </div>
+            </div>
+
+            <nav className="space-y-1.5" aria-label="主导航">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const active = activeView === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => onViewChange(item.id)}
+                    className={`flex w-full items-center justify-between rounded-full px-3.5 py-2.5 text-sm font-semibold transition-all duration-200 ${
+                      active
+                        ? 'bg-[#121214] text-white shadow-sm'
+                        : 'text-[#686866] hover:bg-[#f4f4f1] hover:text-[#121214]'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Icon size={17} aria-hidden="true" />
+                      <span>{item.label}</span>
+                    </span>
+                    {active && <span className="h-2 w-2 rounded-full bg-[#d8ee2e]" aria-hidden="true" />}
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Bento Mini Accent Block */}
+            <div className="bn-block-lime p-3.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#121214]/70">
+                  STUDY RHYTHM
+                </span>
+                <Flame size={15} className="text-[#121214]" aria-hidden="true" />
+              </div>
+              <p className="mt-1.5 text-sm font-extrabold text-[#121214]">按时间块推进</p>
+              <p className="mt-0.5 text-[11.5px] font-medium text-[#121214]/75">
+                拆清今日必做、限时复盘与晚间错题回看
+              </p>
+            </div>
+          </div>
+
+          {/* Dark Bento Profile Block */}
+          <div className="bn-block-dark p-3.5">
+            <div className="flex items-center gap-3">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#a79cf4] text-sm font-extrabold text-[#121214]">
+                {initial}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-bold text-white">{user?.username || '学习者'}</p>
+                <p className="truncate text-[11px] text-white/60">
+                  {demoMode ? '本地演示 · 离线保存' : user?.email || '已连接同步'}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={logout}
+              className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-white/12 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/20"
+            >
+              <LogOut size={14} aria-hidden="true" />
+              退出登录
+            </button>
+          </div>
+        </div>
       </aside>
 
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-slate-950/80 px-4 py-3 backdrop-blur lg:hidden">
-        <div className="flex items-center justify-between">
-          <Brand compact />
+      {/* Mobile Compact Header */}
+      <header className="sticky top-0 z-30 border-b border-[#121214]/10 bg-[#e8e8e6]/90 px-4 py-3 backdrop-blur-md lg:hidden">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="grid h-9 w-9 place-items-center rounded-2xl bg-[#121214] text-[#d8ee2e]">
+              <Sparkles size={17} aria-hidden="true" />
+            </div>
+            <div>
+              <p className="text-sm font-extrabold tracking-tight text-[#121214]">KaoyanBuddy</p>
+              <p className="text-[11px] text-[#686866]">
+                {demoMode ? '本地演示模式' : user?.username || '考研规划'}
+              </p>
+            </div>
+          </div>
           <button
             type="button"
-            onClick={() => setOpen((value) => !value)}
-            className="rounded-lg border border-white/10 p-2 text-slate-200"
-            aria-label="切换导航"
+            onClick={logout}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#121214] shadow-sm"
+            aria-label="退出登录"
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
+            <LogOut size={14} aria-hidden="true" />
+            退出
           </button>
         </div>
-        {open && <div className="mt-4">{nav}</div>}
       </header>
 
-      <main className="lg:pl-64">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          {isMockMode && (
-            <div className="mb-4 rounded-lg border border-amber-300/25 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
-              当前为 Mock 演示模式，页面数据保存在浏览器本地存储中。
+      {/* Main Content */}
+      <main className="pb-28 lg:pb-8 lg:pl-[264px]">
+        <div className="mx-auto max-w-[1220px] px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
+          {demoMode && (
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-full bg-white px-4 py-2 text-xs font-medium text-[#121214] shadow-sm">
+              <span className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#a79cf4]" aria-hidden="true" />
+                当前处于本地演示模式，所有科目、任务与计时修改实时保存在浏览器本地。
+              </span>
+              <span className="rounded-full bg-[#d8ee2e] px-2.5 py-0.5 text-[11px] font-bold text-[#121214]">
+                免后端演示
+              </span>
             </div>
           )}
           {children}
         </div>
       </main>
-    </div>
-  );
-}
 
-function Brand({ compact = false }) {
-  return (
-    <div className="flex items-center gap-3">
-      <div className="grid h-10 w-10 place-items-center rounded-lg bg-emerald-400 text-slate-950">
-        <BarChart3 size={22} aria-hidden="true" />
-      </div>
-      {!compact && (
-        <div>
-          <p className="text-lg font-semibold text-white">KaoyanBuddy</p>
-          <p className="text-xs text-slate-400">考研规划助手</p>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function UserPanel({ user, logout }) {
-  return (
-    <div className="absolute bottom-5 left-4 right-4 rounded-lg border border-white/10 bg-white/[0.05] p-3">
-      <p className="truncate text-sm font-medium text-white">{user?.username}</p>
-      <p className="truncate text-xs text-slate-400">{user?.email}</p>
-      <button
-        type="button"
-        onClick={logout}
-        className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm text-slate-200 hover:bg-white/10"
-      >
-        <LogOut size={16} aria-hidden="true" />
-        退出
-      </button>
+      {/* Mobile Signature Floating Charcoal Pill TabBar (ScreenBench Bento) */}
+      <nav className="bn-mobile-tabbar lg:hidden" aria-label="移动端导航">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const active = activeView === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onViewChange(item.id)}
+              className={`bn-mobile-tab ${active ? 'is-active' : ''}`}
+              aria-current={active ? 'page' : undefined}
+            >
+              <Icon size={18} aria-hidden="true" />
+              <span>{item.mobileLabel}</span>
+            </button>
+          );
+        })}
+      </nav>
     </div>
   );
 }

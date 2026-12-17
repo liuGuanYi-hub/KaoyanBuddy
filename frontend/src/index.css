@@ -1,10 +1,11 @@
+@import './styles/bento.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  background: #07111f;
+  color-scheme: light;
+  background: #e8e8e6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -15,9 +16,10 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top left, rgba(34, 197, 94, 0.16), transparent 34rem),
-    linear-gradient(135deg, #07111f 0%, #111827 46%, #102033 100%);
+  background-color: #e8e8e6;
+  color: #121214;
+  font-family: 'Inter', 'Alibaba PuHuiTi 3.0', 'PingFang SC', 'Microsoft YaHei', ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
 button,
@@ -27,15 +29,20 @@ textarea {
   font: inherit;
 }
 
+.t-num {
+  font-variant-numeric: tabular-nums;
+}
+
 .scrollbar-thin {
-  scrollbar-color: #334155 transparent;
+  scrollbar-color: rgba(18, 18, 20, 0.2) transparent;
 }
 
 .scrollbar-thin::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: rgba(18, 18, 20, 0.2);
   border-radius: 999px;
 }

@@ -1,7 +1,12 @@
-export default function Loading() {
+import { SixDotOrbit } from './BentoMotion.jsx';
+
+export default function Loading({ label = '正在装载工作台…' }) {
   return (
-    <div className="grid min-h-screen place-items-center bg-slate-950 text-slate-300">
-      <div className="rounded-lg border border-white/10 bg-white/[0.05] px-5 py-4 text-sm">加载中...</div>
+    <div className="bn-canvas grid min-h-screen place-items-center p-6">
+      <div className="bn-card flex flex-col items-center gap-3 px-8 py-6">
+        <SixDotOrbit />
+        <p className="text-sm font-semibold text-[#121214]">{label}</p>
+      </div>
     </div>
   );
 }

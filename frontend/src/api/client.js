@@ -1,9 +1,22 @@
 import { mockApi } from './mockClient.js';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
-export const isMockMode = import.meta.env.VITE_USE_MOCK !== 'false';
+const DEMO_MODE_KEY = 'kaoyan_buddy_demo_mode';
+export const envMockMode = import.meta.env.VITE_USE_MOCK !== 'false';
 
 let authToken = localStorage.getItem('kaoyan_buddy_token') || '';
+
+export function isDemoModeActive() {
+  return envMockMode || localStorage.getItem(DEMO_MODE_KEY) === '1';
+}
+
+export function setDemoModeActive(enabled) {
+  if (enabled) {
+    localStorage.setItem(DEMO_MODE_KEY, '1');
+  } else {
+    localStorage.removeItem(DEMO_MODE_KEY);
+  }
+}
 
 export function setAuthToken(token) {
   authToken = token || '';
@@ -82,7 +95,27 @@ const realApi = {
   chat: (payload) => request('/ai/chat', { method: 'POST', body: JSON.stringify(payload) }),
 };
 
-export const api = isMockMode ? mockApi : realApi;
+function targetApi() {
+  return isDemoModeActive() ? mockApi : realApi;
+}
+
+export const api = {
+  register: (payload) => targetApi().register(payload),
+  login: (payload) => targetApi().login(payload),
+  me: () => targetApi().me(),
+  listSubjects: () => targetApi().listSubjects(),
+  createSubject: (payload) => targetApi().createSubject(payload),
+  updateSubject: (id, payload) => targetApi().updateSubject(id, payload),
+  deleteSubject: (id) => targetApi().deleteSubject(id),
+  listTasks: (params) => targetApi().listTasks(params),
+  createTask: (payload) => targetApi().createTask(payload),
+  updateTask: (id, payload) => targetApi().updateTask(id, payload),
+  updateTaskStatus: (id, payload) => targetApi().updateTaskStatus(id, payload),
+  deleteTask: (id) => targetApi().deleteTask(id),
+  generateTasks: (payload) => targetApi().generateTasks(payload),
+  dashboardSummary: (params) => targetApi().dashboardSummary(params),
+  chat: (payload) => targetApi().chat(payload),
+};
 
 function query(params) {
   const search = new URLSearchParams();

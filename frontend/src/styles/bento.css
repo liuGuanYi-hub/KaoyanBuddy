@@ -1,0 +1,547 @@
+/* ScreenBench Studio · bento (彩色便当盒 / Color Bento) Design System + Free Micro-Motions */
+:root {
+  --bn-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --bn-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --bn-bg: #e8e8e6;
+  --bn-surface: #ffffff;
+  --bn-surface-2: #dcdcd8;
+  --bn-surface-soft: #f4f4f1;
+
+  --bn-ink: #121214;
+  --bn-ink-2: #3a3a3f;
+  --bn-muted: #686866;
+  --bn-line: rgba(18, 18, 20, 0.1);
+  --bn-line-strong: rgba(18, 18, 20, 0.18);
+
+  --bn-lavender: #a79cf4;
+  --bn-lavender-grad: linear-gradient(135deg, #b4a7f8 0%, #9e8ef2 100%);
+  --bn-amber: #e5b354;
+  --bn-amber-grad: linear-gradient(160deg, #f0be63 0%, #e3aa49 100%);
+  --bn-sky: #a8ccf8;
+  --bn-sky-grad: linear-gradient(155deg, #a8ccf8 0%, #90baf2 100%);
+  --bn-lime: #d8ee2e;
+  --bn-pink: #f2a6d8;
+  --bn-pink-grad: linear-gradient(135deg, #f5b0de 0%, #ec99d1 100%);
+  --bn-sage: #97ad7b;
+
+  --bn-shadow-sm: 0 2px 10px -4px rgba(18, 18, 20, 0.08);
+  --bn-shadow: 0 10px 26px -14px rgba(18, 18, 20, 0.14);
+  --bn-shadow-pill: 0 14px 32px -10px rgba(18, 18, 20, 0.34);
+}
+
+@layer components {
+  .bn-canvas {
+    position: relative;
+    min-height: 100vh;
+    background-color: var(--bn-bg);
+    background-image: radial-gradient(rgba(18, 18, 20, 0.075) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--bn-ink);
+  }
+
+  .bn-card {
+    background: var(--bn-surface);
+    border-radius: 24px;
+    box-shadow: var(--bn-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(18, 18, 20, 0.045);
+    transition: transform 0.38s var(--bn-spring), box-shadow 0.25s var(--bn-ease);
+  }
+
+  .bn-card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px -16px rgba(18, 18, 20, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .bn-block-lavender {
+    background: var(--bn-lavender-grad);
+    color: var(--bn-ink);
+    border-radius: 26px;
+    box-shadow: 0 12px 26px -14px rgba(120, 102, 226, 0.45);
+  }
+
+  .bn-block-amber {
+    background: var(--bn-amber-grad);
+    color: var(--bn-ink);
+    border-radius: 24px;
+    box-shadow: 0 12px 26px -14px rgba(185, 132, 34, 0.35);
+  }
+
+  .bn-block-sky {
+    background: var(--bn-sky-grad);
+    color: var(--bn-ink);
+    border-radius: 24px;
+    box-shadow: 0 12px 26px -14px rgba(90, 142, 214, 0.35);
+  }
+
+  .bn-block-lime {
+    background: var(--bn-lime);
+    color: var(--bn-ink);
+    border-radius: 24px;
+    box-shadow: 0 12px 26px -14px rgba(132, 152, 12, 0.32);
+  }
+
+  .bn-block-pink {
+    background: var(--bn-pink-grad);
+    color: var(--bn-ink);
+    border-radius: 22px;
+  }
+
+  .bn-block-dark {
+    background: var(--bn-ink);
+    color: #ffffff;
+    border-radius: 26px;
+    box-shadow: var(--bn-shadow-pill);
+  }
+
+  .bn-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--bn-ink);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.38s var(--bn-spring), background-color 0.2s var(--bn-ease), opacity 0.2s;
+  }
+
+  .bn-btn-primary:hover:not(:disabled) {
+    background: #232327;
+    transform: translateY(-1px);
+  }
+
+  .bn-btn-primary:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  .bn-btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .bn-btn-lime {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--bn-lime);
+    color: var(--bn-ink);
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.38s var(--bn-spring), filter 0.2s var(--bn-ease), opacity 0.2s;
+  }
+
+  .bn-btn-lime:hover:not(:disabled) {
+    filter: brightness(0.96);
+    transform: translateY(-1px);
+  }
+
+  .bn-btn-lime:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  .bn-btn-lime:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .bn-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--bn-surface);
+    border: 1px solid var(--bn-line);
+    color: var(--bn-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: transform 0.38s var(--bn-spring), background-color 0.2s var(--bn-ease);
+  }
+
+  .bn-btn-ghost:hover:not(:disabled) {
+    background: var(--bn-surface-soft);
+  }
+
+  .bn-btn-ghost:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  .bn-input {
+    width: 100%;
+    border-radius: 16px;
+    border: 1.5px solid rgba(18, 18, 20, 0.08);
+    background: var(--bn-surface-soft);
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--bn-ink);
+    outline: none;
+    transition: border-color 0.2s var(--bn-ease), background-color 0.2s var(--bn-ease), box-shadow 0.2s;
+  }
+
+  .bn-input:focus {
+    background: var(--bn-surface);
+    border-color: var(--bn-ink);
+    box-shadow: 0 0 0 3px rgba(18, 18, 20, 0.08);
+  }
+
+  .bn-input::placeholder {
+    color: #8c8c88;
+  }
+
+  .bn-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .bn-check {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1.75px solid rgba(18, 18, 20, 0.28);
+    background: var(--bn-surface);
+    color: var(--bn-ink);
+    transition: transform 0.36s var(--bn-spring), background-color 0.2s, border-color 0.2s;
+  }
+
+  .bn-check:active {
+    transform: scale(0.88);
+  }
+
+  .bn-check.is-on {
+    background: var(--bn-ink);
+    border-color: var(--bn-ink);
+    color: var(--bn-lime);
+  }
+
+  .bn-segmented {
+    display: flex;
+    gap: 3px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--bn-surface-2);
+  }
+
+  .bn-segmented > button {
+    flex: 1;
+    height: 36px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--bn-muted);
+    transition: all 0.28s var(--bn-spring);
+  }
+
+  .bn-segmented > button.is-active {
+    background: var(--bn-ink);
+    color: #ffffff;
+    box-shadow: var(--bn-shadow-sm);
+  }
+
+  /* 手机端招牌悬浮纯黑胶囊底栏 + 白色圆角激活态 */
+  .bn-mobile-tabbar {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 999px;
+    background: var(--bn-ink);
+    box-shadow: var(--bn-shadow-pill);
+  }
+
+  .bn-mobile-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 44px;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: transform 0.38s var(--bn-spring), background-color 0.25s var(--bn-ease), color 0.2s, flex 0.32s var(--bn-spring);
+  }
+
+  .bn-mobile-tab span {
+    display: none;
+  }
+
+  .bn-mobile-tab.is-active {
+    flex: 1.55;
+    padding: 0 14px;
+    background: #ffffff;
+    color: var(--bn-ink);
+  }
+
+  .bn-mobile-tab.is-active span {
+    display: inline;
+  }
+
+  /* ── ScreenBench Free Micro-Motion 1: TextReveal 逐字波浪揭示 ── */
+  .bn-trv {
+    display: inline-flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .bn-trv span {
+    display: inline-block;
+    transform: translateY(115%);
+    opacity: 0;
+    transition: transform 0.56s var(--bn-spring), opacity 0.32s ease;
+  }
+
+  .bn-trv.is-in span {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* ── ScreenBench Free Micro-Motion 2: AiThoughtPill AI 思考流光胶囊 ── */
+  .bn-atp {
+    position: relative;
+    display: inline-flex;
+    padding: 1.5px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(18, 18, 20, 0.14);
+  }
+
+  .bn-atp::before {
+    content: "";
+    position: absolute;
+    inset: -140%;
+    background: conic-gradient(from 0deg, transparent 0 245deg, rgba(216, 238, 46, 0.95) 305deg, rgba(167, 156, 244, 0.95) 340deg, transparent 360deg);
+    animation: bnAtpSpin 2.6s linear infinite;
+  }
+
+  @keyframes bnAtpSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .bn-atp-in {
+    position: relative;
+    z-index: 1;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--bn-ink);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bn-atp-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bn-lime);
+    box-shadow: 0 0 10px var(--bn-lime);
+    animation: bnAtpPulse 1.2s ease-in-out infinite;
+  }
+
+  @keyframes bnAtpPulse {
+    0%, 100% {
+      transform: scale(0.75);
+      opacity: 0.5;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+  }
+
+  .bn-atp-vp {
+    height: 16px;
+    overflow: hidden;
+  }
+
+  .bn-atp-tr {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.52s var(--bn-spring);
+  }
+
+  .bn-atp-tr span {
+    height: 16px;
+    line-height: 16px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ── ScreenBench Free Micro-Motion 3: CopyButton 一键复制弹性按钮 ── */
+  .bn-cp {
+    height: 32px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background-color: var(--bn-surface-soft);
+    border: 1px solid var(--bn-line);
+    color: var(--bn-ink);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.2s var(--bn-ease), transform 0.36s var(--bn-spring), border-color 0.2s;
+  }
+
+  .bn-cp:hover {
+    background-color: var(--bn-surface-2);
+  }
+
+  .bn-cp.is-ok,
+  .bn-cp.is-ok:hover {
+    background-color: var(--bn-lime);
+    color: var(--bn-ink);
+    border-color: var(--bn-ink);
+    transform: scale(1.04);
+  }
+
+  .bn-cp:active {
+    transform: scale(0.93);
+  }
+
+  /* ── ScreenBench Free Micro-Motion 4: SixDotOrbit 六点轨道加载 ── */
+  .bn-sdo {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    animation: bnSdoSpin 1.25s linear infinite;
+  }
+
+  .bn-sdo i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px;
+    border-radius: 50%;
+    background: var(--bn-ink);
+    transform: rotate(calc(var(--i) * 38deg)) translateY(-17px) scale(calc(1 - var(--i) * 0.12));
+    opacity: calc(1 - var(--i) * 0.15);
+  }
+
+  @keyframes bnSdoSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* ── ScreenBench Free Micro-Motion 5: BreathOrb 呼吸引导光球 ── */
+  .bn-bo {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .bn-bo b {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bn-ink);
+    animation: bnBoCore 3.2s ease-in-out infinite;
+  }
+
+  .bn-bo i {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid rgba(18, 18, 20, 0.25);
+  }
+
+  .bn-bo-r1 {
+    width: 38px;
+    height: 38px;
+    animation: bnBoRing 3.2s ease-in-out infinite 0.15s;
+  }
+
+  .bn-bo-r2 {
+    width: 54px;
+    height: 54px;
+    opacity: 0.5;
+    animation: bnBoRing 3.2s ease-in-out infinite 0.3s;
+  }
+
+  @keyframes bnBoCore {
+    0%, 100% {
+      transform: scale(0.76);
+    }
+    50% {
+      transform: scale(1.24);
+    }
+  }
+
+  @keyframes bnBoRing {
+    0%, 100% {
+      transform: scale(0.78);
+      opacity: 0.2;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 0.55;
+    }
+  }
+
+  /* ── Bento Enter Stagger ── */
+  .bn-enter {
+    animation: bnEnter 0.45s var(--bn-ease) backwards;
+  }
+
+  @keyframes bnEnter {
+    0% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-atp::before,
+  .bn-atp-dot,
+  .bn-sdo,
+  .bn-bo b,
+  .bn-bo i,
+  .bn-enter {
+    animation: none !important;
+  }
+  .bn-trv span {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
